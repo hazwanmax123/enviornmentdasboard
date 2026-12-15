@@ -1590,30 +1590,6 @@ elif selected_page == "Cases Tracker":
         )
       else:
         st.warning("No data available for donut chart in this date range.")
-st.subheader("📌 Carried Forward / Outstanding Cases from Previous Months")
-
-if len(selected_date_range) == 2:
-      prev_open_cases = df_cases[
-          (df_cases[date_col].dt.date < selected_date_range[0])
-          & (
-              df_cases[status_col].isin(
-                  ["No Action", "Proposed In Meeting", "Open"]
-              )
-          )
-      ]
-
-      if not prev_open_cases.empty:
-        st.dataframe(prev_open_cases, use_container_width=True)
-      else:
-        st.success(
-            "Syabas! Tiada kes tertunggak (carried forward cases) dari bulan"
-            " sebelumnya."
-        )
-else:
-      st.info("Sila pastikan julat tarikh dipilih dengan betul.")
-
-else:
-    st.warning("No data found in Cases Tracker sheet.")
 
 # ==========================================
 # PAGE 5: MONTHLY MONITORING RECORD (FILTERED BY MONTH)
