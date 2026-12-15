@@ -199,7 +199,20 @@ def load_monthly_sampling_data():
     return df_m
   except Exception:
     return pd.DataFrame()
-
+def parse_mixed_dates(series):
+  s = series.astype(str).str.strip()
+  s = s.replace({"": pd.NA, "nan": pd.NA, "None": pd.NA, "NaT": pd.NA})
+  iso_mask = s.str.match(r"^\d{4}-\d{1,2}-\d{1,2}$", na=False)
+  result = pd.Series(pd.NaT, index=series.index, dtype="datetime64[ns]")
+  if iso_mask.any():
+    result.loc[iso_mask] = pd.to_datetime(
+        s.loc[iso_mask], format="%Y-%m-%d", errors="coerce"
+    )
+  if (~iso_mask).any():
+    result.loc[~iso_mask] = pd.to_datetime(
+        s.loc[~iso_mask], format="mixed", dayfirst=True, errors="coerce"
+    )
+  return result
 
 try:
   df_raw = load_data()
@@ -1453,23 +1466,33 @@ elif selected_page == "Cases Tracker":
         else 0
     )
 
-    closed_in_range_df = df_filtered_cases[
-        df_filtered_cases[status_col].str.lower().str.contains("closed", na=False)
-    ]
+    closed_col = next(
+                (
+                    c
+                    for c in df_cases.columns
+                    if "closed" in c.lower() and "date" in c.lower()
+                ),
+                None,
+            )
 
-    closed_cf_df = pd.DataFrame()
-    if len(selected_date_range) == 2:
-      s_date, _ = selected_date_range
-      closed_cf_df = df_cases[
-          (df_cases[date_col].dt.date < s_date)
-          & (
-              df_cases[status_col]
-              .str.lower()
-              .str.contains("closed", na=False)
-          )
-      ]
+            if closed_col and len(selected_date_range) == 2:
+              s_date, e_date = selected_date_range
+              df_cases[closed_col] = parse_mixed_dates(df_cases[closed_col])
+              closed_cases_df = df_cases[
+                  df_cases[status_col]
+                  .str.lower()
+                  .str.contains("closed", na=False)
+                  & (df_cases[closed_col].dt.date >= s_date)
+                  & (df_cases[closed_col].dt.date <= e_date)
+              ]
+            else:
+              closed_cases_df = df_filtered_cases[
+                  df_filtered_cases[status_col]
+                  .str.lower()
+                  .str.contains("closed", na=False)
+              ]
 
-    closed_cases = len(closed_in_range_df) + len(closed_cf_df)
+            closed_cases = len(closed_cases_df)
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
@@ -1527,8 +1550,9 @@ elif selected_page == "Cases Tracker":
       else:
         st.caption("📅 Date Range Evaluated: **All Records**")
 
-      df_chart_cases = pd.concat([df_filtered_cases, closed_cf_df], ignore_index=True)
-
+      df_chart_cases = pd.concat(
+    [df_filtered_cases, closed_cases_df], ignore_index=True
+).drop_duplicates()
       if not df_chart_cases.empty and status_col:
         status_counts = (
             df_chart_cases[status_col].value_counts().reset_index()
