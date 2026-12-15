@@ -1616,7 +1616,7 @@ if len(selected_date_range) == 2 and status_col and date_col:
         else:
             st.info("No carry forward cases found for the selected date range.")
  else:
- st.info("Select a valid start and end date to view carry forward cases.")
+    st.info("Select a valid start and end date to view carry forward cases.")
 
 # ==========================================
 # PAGE 5: MONTHLY MONITORING RECORD (FILTERED BY MONTH)
