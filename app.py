@@ -1446,21 +1446,30 @@ elif selected_page == "Cases Tracker":
             df_filtered_cases[
                 df_filtered_cases[status_col]
                 .str.lower()
-                .str.contains("proposed")
+                .str.contains("proposed", na=False)
             ]
         )
         if status_col
         else 0
     )
-    closed_cases = (
-        len(
-            df_filtered_cases[
-                df_filtered_cases[status_col].str.lower().str.contains("closed")
-            ]
-        )
-        if status_col
-        else 0
-    )
+
+    closed_in_range_df = df_filtered_cases[
+        df_filtered_cases[status_col].str.lower().str.contains("closed", na=False)
+    ]
+
+    closed_cf_df = pd.DataFrame()
+    if len(selected_date_range) == 2:
+      s_date, _ = selected_date_range
+      closed_cf_df = df_cases[
+          (df_cases[date_col].dt.date < s_date)
+          & (
+              df_cases[status_col]
+              .str.lower()
+              .str.contains("closed", na=False)
+          )
+      ]
+
+    closed_cases = len(closed_in_range_df) + len(closed_cf_df)
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
@@ -1486,7 +1495,7 @@ elif selected_page == "Cases Tracker":
       st.metric(
           label="Closed Cases",
           value=closed_cases,
-          delta="Action Completed",
+          delta="Action Completed (Incl. Carry Forward)",
           delta_color="normal",
       )
 
@@ -1518,9 +1527,11 @@ elif selected_page == "Cases Tracker":
       else:
         st.caption("📅 Date Range Evaluated: **All Records**")
 
-      if not df_filtered_cases.empty and status_col:
+      df_chart_cases = pd.concat([df_filtered_cases, closed_cf_df], ignore_index=True)
+
+      if not df_chart_cases.empty and status_col:
         status_counts = (
-            df_filtered_cases[status_col].value_counts().reset_index()
+            df_chart_cases[status_col].value_counts().reset_index()
         )
         status_counts.columns = ["Status", "Count"]
 
@@ -1555,32 +1566,6 @@ elif selected_page == "Cases Tracker":
         )
       else:
         st.warning("No data available for donut chart in this date range.")
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("📌 Carried Forward / Outstanding Cases from Previous Months")
-
-    if len(selected_date_range) == 2:
-      prev_open_cases = df_cases[
-          (df_cases[date_col].dt.date < selected_date_range[0])
-          & (
-              df_cases[status_col].isin(
-                  ["No Action", "Proposed In Meeting", "Open"]
-              )
-          )
-      ]
-
-      if not prev_open_cases.empty:
-        st.dataframe(prev_open_cases, use_container_width=True)
-      else:
-        st.success(
-            "Syabas! Tiada kes tertunggak (carried forward cases) dari bulan"
-            " sebelumnya."
-        )
-    else:
-      st.info("Sila pastikan julat tarikh dipilih dengan betul.")
-
-  else:
-    st.warning("No data found in Cases Tracker sheet.")
 
 # ==========================================
 # PAGE 5: MONTHLY MONITORING RECORD (FILTERED BY MONTH)
