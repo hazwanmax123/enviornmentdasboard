@@ -1612,7 +1612,7 @@ if len(selected_date_range) == 2:
 else:
       st.info("Sila pastikan julat tarikh dipilih dengan betul.")
 
-  else:
+else:
     st.warning("No data found in Cases Tracker sheet.")
 
 # ==========================================
