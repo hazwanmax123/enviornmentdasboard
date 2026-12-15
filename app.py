@@ -1592,7 +1592,7 @@ elif selected_page == "Cases Tracker":
         st.warning("No data available for donut chart in this date range.")
 st.subheader("📌 Carried Forward / Outstanding Cases from Previous Months")
 
-    if len(selected_date_range) == 2:
+if len(selected_date_range) == 2:
       prev_open_cases = df_cases[
           (df_cases[date_col].dt.date < selected_date_range[0])
           & (
