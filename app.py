@@ -1630,7 +1630,7 @@ else:
                 st.info(
                     "No carry forward cases found for the selected date range."
                 )
-    else:
+else:
               st.info(
                   "Select a valid start and end date to view carry forward"
                   " cases."
