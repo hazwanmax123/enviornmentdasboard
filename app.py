@@ -174,10 +174,9 @@ def load_data():
       )
   return df
 
-
-@st.cache_data(ttl=60)
+@st.cache_data(ttl=10)
 def load_cases_data():
-  df_cases = pd.read_csv(CASES_CSV_URL)
+  df_cases = conn.read(worksheet="Cases tracker", ttl=10)
   df_cases.columns = df_cases.columns.str.strip()
   date_col = next(
       (
@@ -190,6 +189,7 @@ def load_cases_data():
   if date_col:
     df_cases[date_col] = pd.to_datetime(df_cases[date_col], errors="coerce")
   return df_cases
+```[cite: 2, 4]
 
 
 @st.cache_data(ttl=60)
