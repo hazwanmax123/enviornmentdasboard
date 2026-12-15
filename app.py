@@ -1610,14 +1610,14 @@ if len(selected_date_range) == 2 and status_col and date_col:
         )
         cf_df = df_cases_cf[raised_before_mask & (not_closed_mask | closed_in_period_mask)]
     else:
-    cf_df = df_cases_cf[raised_before_mask & not_closed_mask]
+        cf_df = df_cases_cf[raised_before_mask & not_closed_mask]
 
     if not cf_df.empty:
         st.dataframe(cf_df, use_container_width=True, hide_index=True)
         else:
         st.info("No carry forward cases found for the selected date range.")
-else:
-    st.info("Select a valid start and end date to view carry forward cases.")
+    else:
+        st.info("Select a valid start and end date to view carry forward cases.")
 
 
 # ==========================================
