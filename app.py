@@ -1590,51 +1590,31 @@ elif selected_page == "Cases Tracker":
         )
       else:
         st.warning("No data available for donut chart in this date range.")
-st.subheader("🔄 Carry Forward Cases")
-if len(selected_date_range) == 2 and status_col and date_col:
-    s_date, e_date = selected_date_range
-    df_cases_cf = df_cases.copy()
-    df_cases_cf[date_col] = parse_mixed_dates(
-         df_cases_cf[date_col]
-    )
-    if closed_col:
-    df_cases_cf[closed_col] = parse_mixed_dates(
-    df_cases_cf[closed_col]
+st.subheader("📌 Carried Forward / Outstanding Cases from Previous Months")
+
+    if len(selected_date_range) == 2:
+      prev_open_cases = df_cases[
+          (df_cases[date_col].dt.date < selected_date_range[0])
+          & (
+              df_cases[status_col].isin(
+                  ["No Action", "Proposed In Meeting", "Open"]
+              )
+          )
+      ]
+
+      if not prev_open_cases.empty:
+        st.dataframe(prev_open_cases, use_container_width=True)
+      else:
+        st.success(
+            "Syabas! Tiada kes tertunggak (carried forward cases) dari bulan"
+            " sebelumnya."
         )
-
-    not_closed_mask = (
-        ~df_cases_cf[status_col]
-        .str.lower()
-        .str.contains("closed", na=False)
-    )
-    raised_before_mask = df_cases_cf[date_col].dt.date < s_date
-
-    if closed_col:
-     closed_in_period_mask = (
-       df_cases_cf[status_col]
-       .str.lower()
-       .str.contains("closed", na=False)
-        & (df_cases_cf[closed_col].dt.date >= s_date)
-        & (df_cases_cf[closed_col].dt.date <= e_date)
-     )
-     cf_df = df_cases_cf[
-        raised_before_mask
-        & (not_closed_mask | closed_in_period_mask)
-     ]
     else:
-     cf_df = df_cases_cf[raised_before_mask & not_closed_mask]
+      st.info("Sila pastikan julat tarikh dipilih dengan betul.")
 
-    if not cf_df.empty:
-        st.dataframe(cf_df, use_container_width=True, hide_index=True)
-    else:
-        st.info(
-             "No carry forward cases found for the selected date range."
-        )
   else:
-    st.info(
-        "Select a valid start and end date to view carry forward"
-        " cases."
-    )
+    st.warning("No data found in Cases Tracker sheet.")
+
 # ==========================================
 # PAGE 5: MONTHLY MONITORING RECORD (FILTERED BY MONTH)
 # ==========================================
