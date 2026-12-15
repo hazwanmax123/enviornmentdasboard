@@ -1591,7 +1591,7 @@ elif selected_page == "Cases Tracker":
       else:
         st.warning("No data available for donut chart in this date range.")
 st.subheader("🔄 Carry Forward Cases")
-            if len(selected_date_range) == 2 and status_col and date_col:
+if len(selected_date_range) == 2 and status_col and date_col:
               s_date, e_date = selected_date_range
               df_cases_cf = df_cases.copy()
               df_cases_cf[date_col] = parse_mixed_dates(
