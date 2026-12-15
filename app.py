@@ -189,7 +189,6 @@ def load_cases_data():
   if date_col:
     df_cases[date_col] = pd.to_datetime(df_cases[date_col], errors="coerce")
   return df_cases
-```[cite: 2, 4]
 
 
 @st.cache_data(ttl=60)
