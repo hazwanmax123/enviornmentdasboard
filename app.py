@@ -1475,24 +1475,24 @@ elif selected_page == "Cases Tracker":
                 None,
             )
 
-            if closed_col and len(selected_date_range) == 2:
-              s_date, e_date = selected_date_range
-              df_cases[closed_col] = parse_mixed_dates(df_cases[closed_col])
-              closed_cases_df = df_cases[
-                  df_cases[status_col]
-                  .str.lower()
-                  .str.contains("closed", na=False)
-                  & (df_cases[closed_col].dt.date >= s_date)
-                  & (df_cases[closed_col].dt.date <= e_date)
-              ]
-            else:
-              closed_cases_df = df_filtered_cases[
-                  df_filtered_cases[status_col]
-                  .str.lower()
-                  .str.contains("closed", na=False)
-              ]
+    if closed_col and len(selected_date_range) == 2:
+                s_date, e_date = selected_date_range
+                df_cases[closed_col] = parse_mixed_dates(df_cases[closed_col])
+                closed_cases_df = df_cases[
+                    df_cases[status_col]
+                    .str.lower()
+                    .str.contains("closed", na=False)
+                    & (df_cases[closed_col].dt.date >= s_date)
+                    & (df_cases[closed_col].dt.date <= e_date)
+                ]
+    else:
+                closed_cases_df = df_filtered_cases[
+                    df_filtered_cases[status_col]
+                    .str.lower()
+                    .str.contains("closed", na=False)
+                ]
 
-            closed_cases = len(closed_cases_df)
+    closed_cases = len(closed_cases_df)
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
