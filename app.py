@@ -1609,7 +1609,7 @@ if len(selected_date_range) == 2:
             "Syabas! Tiada kes tertunggak (carried forward cases) dari bulan"
             " sebelumnya."
         )
-    else:
+else:
       st.info("Sila pastikan julat tarikh dipilih dengan betul.")
 
   else:
