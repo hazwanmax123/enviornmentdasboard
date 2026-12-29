@@ -1845,66 +1845,41 @@ if selected_page == "📝 Data Entry":
           "Tarikh (Date)", value=datetime.date.today()
       )
       weather = c_top2.selectbox(
-          "Cuaca (Weather)", ["Sunny", "Light Rain", "Heavy Rain", "Cloudy"]
+          "Cuaca (Weather)",
+          ["Sunny", "Light Rain", "Heavy Rain", "Cloudy"],
+          index=None,
+          placeholder="Pilih cuaca...",
       )
 
       st.markdown("---")
       st.markdown("**1. Sg. Duri Upstream (US)**")
       u1, u2, u3, u4 = st.columns(4)
-      us_ph_am = u1.number_input(
-          "US pH AM", min_value=0.0, max_value=14.0, value=3.05, step=0.01
-      )
-      us_ph_pm = u2.number_input(
-          "US pH PM", min_value=0.0, max_value=14.0, value=3.05, step=0.01
-      )
-      us_ntu_am = u3.number_input(
-          "US NTU AM", min_value=0.0, value=50.0, step=0.1
-      )
-      us_ntu_pm = u4.number_input(
-          "US NTU PM", min_value=0.0, value=50.0, step=0.1
-      )
+      us_ph_am = u1.number_input("US pH AM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 6.80")
+      us_ph_pm = u2.number_input("US pH PM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 6.90")
+      us_ntu_am = u3.number_input("US NTU AM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
+      us_ntu_pm = u4.number_input("US NTU PM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
 
       st.markdown("**2. Sg. Duri Downstream (DS)**")
       d1, d2, d3, d4 = st.columns(4)
-      ds_ph_am = d1.number_input(
-          "DS pH AM", min_value=0.0, max_value=14.0, value=3.05, step=0.01
-      )
-      ds_ph_pm = d2.number_input(
-          "DS pH PM", min_value=0.0, max_value=14.0, value=3.05, step=0.01
-      )
-      ds_ntu_am = d3.number_input(
-          "DS NTU AM", min_value=0.0, value=50.0, step=0.1
-      )
-      ds_ntu_pm = d4.number_input(
-          "DS NTU PM", min_value=0.0, value=50.0, step=0.1
-      )
+      ds_ph_am = d1.number_input("DS pH AM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 6.80")
+      ds_ph_pm = d2.number_input("DS pH PM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 6.90")
+      ds_ntu_am = d3.number_input("DS NTU AM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
+      ds_ntu_pm = d4.number_input("DS NTU PM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
 
       st.markdown("**3. Final Discharge Point (FDP)**")
       f1, f2, f3, f4 = st.columns(4)
-      fdp_ph_am = f1.number_input(
-          "FDP pH AM", min_value=0.0, max_value=14.0, value=7.00, step=0.01
-      )
-      fdp_ph_pm = f2.number_input(
-          "FDP pH PM", min_value=0.0, max_value=14.0, value=7.00, step=0.01
-      )
-      fdp_ntu_am = f3.number_input(
-          "FDP NTU AM", min_value=0.0, value=8.0, step=0.1
-      )
-      fdp_ntu_pm = f4.number_input(
-          "FDP NTU PM", min_value=0.0, value=8.0, step=0.1
-      )
+      fdp_ph_am = f1.number_input("FDP pH AM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 7.00")
+      fdp_ph_pm = f2.number_input("FDP pH PM", min_value=0.0, max_value=14.0, value=None, step=0.01, placeholder="cth. 7.00")
+      fdp_ntu_am = f3.number_input("FDP NTU AM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
+      fdp_ntu_pm = f4.number_input("FDP NTU PM", min_value=0.0, value=None, step=0.1, placeholder="NTU")
 
       st.markdown("---")
       st.markdown("**4. Rekod Isu Harian & Status BMP**")
       i1, i2, i3, i4 = st.columns(4)
-      issue_found = i1.number_input("Issue found", min_value=0, value=0, step=1)
-      ongoing_case = i2.number_input(
-          "Ongoing case", min_value=0, value=2, step=1
-      )
-      corrective_action = i3.number_input(
-          "Corrective action", min_value=0, value=0, step=1
-      )
-      case_closed = i4.number_input("Case Closed", min_value=0, value=0, step=1)
+      issue_found = i1.number_input("Issue found", min_value=0, value=None, step=1, placeholder="0")
+      ongoing_case = i2.number_input("Ongoing case", min_value=0, value=None, step=1, placeholder="0")
+      corrective_action = i3.number_input("Corrective action", min_value=0, value=None, step=1, placeholder="0")
+      case_closed = i4.number_input("Case Closed", min_value=0, value=None, step=1, placeholder="0")
 
       remarks = st.text_input(
           "Remarks (Kosongkan jika tiada)",
@@ -1912,64 +1887,74 @@ if selected_page == "📝 Data Entry":
       )
 
       b1, b2, b3 = st.columns(3)
-      bmp_okay = b1.number_input("BMP Okay", min_value=0, value=3, step=1)
-      bmp_maint = b2.number_input(
-          "BMP Need Maintenance", min_value=0, value=1, step=1
-      )
-      ntu_limit = b3.number_input("NTU Limit", min_value=0.0, value=250.0, step=1.0)
+      bmp_okay = b1.number_input("BMP Okay", min_value=0, value=None, step=1, placeholder="0")
+      bmp_maint = b2.number_input("BMP Need Maintenance", min_value=0, value=None, step=1, placeholder="0")
+      ntu_limit = b3.number_input("NTU Limit", min_value=0.0, value=None, step=1.0, placeholder="cth. 250.0")
 
       submitted_daily = st.form_submit_button(
-          "💾 Save ", use_container_width=True
+          "💾 Kira Automatik & Simpan ke Daily log 2026", use_container_width=True
       )
 
       if submitted_daily:
+        required_vals = {
+            "Weather": weather,
+            "US pH AM": us_ph_am, "US pH PM": us_ph_pm, "US NTU AM": us_ntu_am, "US NTU PM": us_ntu_pm,
+            "DS pH AM": ds_ph_am, "DS pH PM": ds_ph_pm, "DS NTU AM": ds_ntu_am, "DS NTU PM": ds_ntu_pm,
+            "FDP pH AM": fdp_ph_am, "FDP pH PM": fdp_ph_pm, "FDP NTU AM": fdp_ntu_am, "FDP NTU PM": fdp_ntu_pm,
+            "Issue found": issue_found, "Ongoing case": ongoing_case,
+            "Corrective action": corrective_action, "Case Closed": case_closed,
+            "BMP Okay": bmp_okay, "BMP Need Maintenance": bmp_maint, "NTU Limit": ntu_limit,
+        }
+        missing = [k for k, v in required_vals.items() if v is None]
+        if missing:
+          st.warning(f"⚠️ Sila isi semua medan wajib dahulu: {', '.join(missing)}")
+          st.stop()
+
         try:
           existing_df = conn.read(worksheet="Daily log 2026", ttl=0)
 
-          avg_us_ph = round((us_ph_am + us_ph_pm) / 2, 3)
-          avg_ds_ph = round((ds_ph_am + ds_ph_pm) / 2, 3)
-          avg_fdp_ph = round((fdp_ph_am + fdp_ph_pm) / 2, 3)
+          avg_us_ph = round((float(us_ph_am) + float(us_ph_pm)) / 2, 3)
+          avg_ds_ph = round((float(ds_ph_am) + float(ds_ph_pm)) / 2, 3)
+          avg_fdp_ph = round((float(fdp_ph_am) + float(fdp_ph_pm)) / 2, 3)
 
-          avg_us_ntu = round((us_ntu_am + us_ntu_pm) / 2, 3)
-          avg_ds_ntu = round((ds_ntu_am + ds_ntu_pm) / 2, 3)
-          avg_fdp_ntu = round((fdp_ntu_am + fdp_ntu_pm) / 2, 3)
+          avg_us_ntu = round((float(us_ntu_am) + float(us_ntu_pm)) / 2, 3)
+          avg_ds_ntu = round((float(ds_ntu_am) + float(ds_ntu_pm)) / 2, 3)
+          avg_fdp_ntu = round((float(fdp_ntu_am) + float(fdp_ntu_pm)) / 2, 3)
 
-          total_bmp = bmp_okay + bmp_maint
-          bmp_perf_val = (
-              round((bmp_okay / total_bmp) * 100) if total_bmp > 0 else 0
-          )
+          total_bmp = int(bmp_okay) + int(bmp_maint)
+          bmp_perf_val = round((int(bmp_okay) / total_bmp) * 100) if total_bmp > 0 else 0
           bmp_perf_str = f"{bmp_perf_val}%"
 
           new_row = pd.DataFrame([{
               "Date": entry_date.strftime("%Y-%m-%d"),
               "Year": entry_date.year,
               "Weather": weather,
-              "Sg.Duri US pH AM": us_ph_am,
-              "Sg.Duri US pH PM": us_ph_pm,
-              "Sg.Duri US NTU AM": us_ntu_am,
-              "Sg.Duri US NTU PM": us_ntu_pm,
-              "Sg.Duri DS pH AM": ds_ph_am,
-              "Sg.Duri DS pH PM": ds_ph_pm,
-              "Sg.Duri DS NTU AM": ds_ntu_am,
-              "Sg.Duri DS NTU PM": ds_ntu_pm,
-              "FDP pH AM": fdp_ph_am,
-              "FDP pH PM": fdp_ph_pm,
-              "FDP NTU AM": fdp_ntu_am,
-              "FDP NTU PM": fdp_ntu_pm,
-              "Issue found": issue_found,
+              "Sg.Duri US pH AM": float(us_ph_am),
+              "Sg.Duri US pH PM": float(us_ph_pm),
+              "Sg.Duri US NTU AM": float(us_ntu_am),
+              "Sg.Duri US NTU PM": float(us_ntu_pm),
+              "Sg.Duri DS pH AM": float(ds_ph_am),
+              "Sg.Duri DS pH PM": float(ds_ph_pm),
+              "Sg.Duri DS NTU AM": float(ds_ntu_am),
+              "Sg.Duri DS NTU PM": float(ds_ntu_pm),
+              "FDP pH AM": float(fdp_ph_am),
+              "FDP pH PM": float(fdp_ph_pm),
+              "FDP NTU AM": float(fdp_ntu_am),
+              "FDP NTU PM": float(fdp_ntu_pm),
+              "Issue found": int(issue_found),
               "Remarks": remarks,
-              "Ongoing case": ongoing_case,
-              "Corrective action": corrective_action,
-              "Case Closed": case_closed,
+              "Ongoing case": int(ongoing_case),
+              "Corrective action": int(corrective_action),
+              "Case Closed": int(case_closed),
               "Avg pH Sg. Duri US": avg_us_ph,
               "Avg pH Sg. Duri DS": avg_ds_ph,
               "Avg pH FDP": avg_fdp_ph,
               "Avg NTU Sg.Duri US": avg_us_ntu,
               "Avg NTU Sg. Duri DS": avg_ds_ntu,
               "Avg NTU FDP": avg_fdp_ntu,
-              "NTU Limit": ntu_limit,
-              "BMP Okay": bmp_okay,
-              "BMP Need Maintenance": bmp_maint,
+              "NTU Limit": float(ntu_limit),
+              "BMP Okay": int(bmp_okay),
+              "BMP Need Maintenance": int(bmp_maint),
               "BMP Perfomance": bmp_perf_str,
           }])
 
@@ -1984,7 +1969,6 @@ if selected_page == "📝 Data Entry":
           st.rerun()
         except Exception as e:
           st.error(f"Gagal menyimpan ke Daily log 2026: {e}")
-
   # ==========================================
   # TAB 2: CASES TRACKER
   # ==========================================
