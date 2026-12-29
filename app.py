@@ -1919,7 +1919,7 @@ if selected_page == "📝 Data Entry":
       ntu_limit = b3.number_input("NTU Limit", min_value=0.0, value=250.0, step=1.0)
 
       submitted_daily = st.form_submit_button(
-          "💾 Kira Automatik & Simpan ke Daily log 2026", use_container_width=True
+          "💾 Save ", use_container_width=True
       )
 
       if submitted_daily:
