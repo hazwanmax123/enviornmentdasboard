@@ -1846,7 +1846,16 @@ elif selected_page == "Monthly Monitoring Record":
 # PAGE 6: DATA ENTRY (AUTO-SYNC TO GOOGLE SHEETS)
 # ==========================================
 if selected_page == "📝 Data Entry":
-  st.markdown(
+if selected_page == "📝 Data Entry":
+  if not require_eo_login():
+    st.stop()
+
+  top_l, top_r = st.columns([5, 1])
+  with top_r:
+    if st.button("🚪 Logout EO", use_container_width=True):
+      st.session_state["eo_logged_in"] = False
+      st.rerun()
+    st.markdown(
       "<h1 style='font-size: 26px; font-weight: 700; color: #0f172a;"
       " margin-bottom: 2px;'>📝 Field Data Entry & Auto-Sync</h1>",
       unsafe_allow_html=True,
