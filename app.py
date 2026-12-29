@@ -1,3 +1,4 @@
+import hmac
 import calendar
 import datetime
 import io
@@ -419,7 +420,38 @@ def generate_comprehensive_word_report(
   file_stream.seek(0)
   return file_stream
 
+def require_eo_login() -> bool:
+  if "eo_logged_in" not in st.session_state:
+    st.session_state["eo_logged_in"] = False
 
+  if st.session_state["eo_logged_in"]:
+    return True
+
+  st.markdown("### 🔐 EO Login Required")
+  st.caption("Akses Data Entry hanya untuk Environmental Officer (EO).")
+
+  try:
+    expected_user = st.secrets["eo_auth"]["username"]
+    expected_pass = st.secrets["eo_auth"]["password"]
+  except Exception:
+    st.error("Konfigurasi `eo_auth` belum dijumpai dalam `st.secrets`.")
+    return False
+
+  with st.form("eo_login_form", clear_on_submit=False):
+    user_in = st.text_input("EO Username")
+    pass_in = st.text_input("Password", type="password")
+    submitted = st.form_submit_button("Login as EO", use_container_width=True)
+
+  if submitted:
+    user_ok = hmac.compare_digest(user_in.strip(), str(expected_user))
+    pass_ok = hmac.compare_digest(pass_in, str(expected_pass))
+    if user_ok and pass_ok:
+      st.session_state["eo_logged_in"] = True
+      st.rerun()
+    else:
+      st.error("Username atau password salah.")
+
+  return False
 # ==========================================
 # SIDEBAR: NAVIGATION & CONTROLS
 # ==========================================
