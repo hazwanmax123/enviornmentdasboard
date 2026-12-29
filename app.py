@@ -1272,7 +1272,7 @@ elif selected_page == "River Water Quality":
     rw_c1, rw_c2 = st.columns(2)
     with rw_c1:
       st.metric(
-          label="pH Level (Upstream vs Downstream Latest Avg)",
+          label="pH Level (Latest)",
           value=f"US: {us_ph_latest}  |  DS: {ds_ph_latest}",
       )
       st.metric(
@@ -1283,7 +1283,7 @@ elif selected_page == "River Water Quality":
       )
     with rw_c2:
       st.metric(
-          label="Turbidity (Upstream vs Downstream Latest Avg)",
+          label="Turbidity (Latest)",
           value=f"US: {us_ntu_latest} NTU  |  DS: {ds_ntu_latest} NTU",
       )
       st.metric(
