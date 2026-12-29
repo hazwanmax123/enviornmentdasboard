@@ -2021,7 +2021,7 @@ if selected_page == "📝 Data Entry":
         )
 
         submit_case = st.form_submit_button(
-            "💾 Simpan Kes Baharu ke Cases tracker", use_container_width=True
+            "💾 Save ", use_container_width=True
         )
 
         if submit_case:
@@ -2186,7 +2186,7 @@ if selected_page == "📝 Data Entry":
         )
 
       submitted_monthly = st.form_submit_button(
-          "💾 Simpan ke Monthly Sampling", use_container_width=True
+          "💾 Save ", use_container_width=True
       )
 
       if submitted_monthly:
