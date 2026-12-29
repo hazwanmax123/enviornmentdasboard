@@ -1846,7 +1846,6 @@ elif selected_page == "Monthly Monitoring Record":
 # PAGE 6: DATA ENTRY (AUTO-SYNC TO GOOGLE SHEETS)
 # ==========================================
 if selected_page == "📝 Data Entry":
-if selected_page == "📝 Data Entry":
   if not require_eo_login():
     st.stop()
 
