@@ -1838,7 +1838,7 @@ if selected_page == "📝 Data Entry":
   # ==========================================
   with tab1:
     with st.form("daily_log_form", clear_on_submit=True):
-      st.subheader("Rekod Pemantauan Harian (Daily log 2026)")
+      st.subheader("Rekod Pemantauan Harian")
 
       c_top1, c_top2 = st.columns(2)
       entry_date = c_top1.date_input(
