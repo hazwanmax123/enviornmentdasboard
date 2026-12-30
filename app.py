@@ -1935,20 +1935,27 @@ if selected_page == "📝 Data Entry":
           "💾 Save ", use_container_width=True
       )
 
-      if submitted_daily:
+     if submitted_daily:
+        # Hanya Weather & bacaan air yang wajib diisi
         required_vals = {
             "Weather": weather,
             "US pH AM": us_ph_am, "US pH PM": us_ph_pm, "US NTU AM": us_ntu_am, "US NTU PM": us_ntu_pm,
             "DS pH AM": ds_ph_am, "DS pH PM": ds_ph_pm, "DS NTU AM": ds_ntu_am, "DS NTU PM": ds_ntu_pm,
             "FDP pH AM": fdp_ph_am, "FDP pH PM": fdp_ph_pm, "FDP NTU AM": fdp_ntu_am, "FDP NTU PM": fdp_ntu_pm,
-            "Issue found": issue_found, "Ongoing case": ongoing_case,
-            "Corrective action": corrective_action, "Case Closed": case_closed,
-            "BMP Okay": bmp_okay, "BMP Need Maintenance": bmp_maint, "NTU Limit": ntu_limit,
         }
         missing = [k for k, v in required_vals.items() if v is None]
         if missing:
-          st.warning(f"⚠️ Sila isi semua medan wajib dahulu: {', '.join(missing)}")
+          st.warning(f"⚠️ Sila isi medan wajib dahulu: {', '.join(missing)}")
           st.stop()
+
+        # Medan optional: kalau biar kosong, auto guna nilai default ini
+        issue_found_val = int(issue_found) if issue_found is not None else 0
+        ongoing_case_val = int(ongoing_case) if ongoing_case is not None else 0
+        corrective_action_val = int(corrective_action) if corrective_action is not None else 0
+        case_closed_val = int(case_closed) if case_closed is not None else 0
+        bmp_okay_val = int(bmp_okay) if bmp_okay is not None else 0
+        bmp_maint_val = int(bmp_maint) if bmp_maint is not None else 0
+        ntu_limit_val = float(ntu_limit) if ntu_limit is not None else 250.0
 
         try:
           existing_df = conn.read(worksheet="Daily log 2026", ttl=0)
@@ -1961,8 +1968,8 @@ if selected_page == "📝 Data Entry":
           avg_ds_ntu = round((float(ds_ntu_am) + float(ds_ntu_pm)) / 2, 3)
           avg_fdp_ntu = round((float(fdp_ntu_am) + float(fdp_ntu_pm)) / 2, 3)
 
-          total_bmp = int(bmp_okay) + int(bmp_maint)
-          bmp_perf_val = round((int(bmp_okay) / total_bmp) * 100) if total_bmp > 0 else 0
+          total_bmp = bmp_okay_val + bmp_maint_val
+          bmp_perf_val = round((bmp_okay_val / total_bmp) * 100) if total_bmp > 0 else 0
           bmp_perf_str = f"{bmp_perf_val}%"
 
           new_row = pd.DataFrame([{
@@ -1981,20 +1988,20 @@ if selected_page == "📝 Data Entry":
               "FDP pH PM": float(fdp_ph_pm),
               "FDP NTU AM": float(fdp_ntu_am),
               "FDP NTU PM": float(fdp_ntu_pm),
-              "Issue found": int(issue_found),
+              "Issue found": issue_found_val,
               "Remarks": remarks,
-              "Ongoing case": int(ongoing_case),
-              "Corrective action": int(corrective_action),
-              "Case Closed": int(case_closed),
+              "Ongoing case": ongoing_case_val,
+              "Corrective action": corrective_action_val,
+              "Case Closed": case_closed_val,
               "Avg pH Sg. Duri US": avg_us_ph,
               "Avg pH Sg. Duri DS": avg_ds_ph,
               "Avg pH FDP": avg_fdp_ph,
               "Avg NTU Sg.Duri US": avg_us_ntu,
               "Avg NTU Sg. Duri DS": avg_ds_ntu,
               "Avg NTU FDP": avg_fdp_ntu,
-              "NTU Limit": float(ntu_limit),
-              "BMP Okay": int(bmp_okay),
-              "BMP Need Maintenance": int(bmp_maint),
+              "NTU Limit": ntu_limit_val,
+              "BMP Okay": bmp_okay_val,
+              "BMP Need Maintenance": bmp_maint_val,
               "BMP Perfomance": bmp_perf_str,
           }])
 
