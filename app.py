@@ -1935,7 +1935,7 @@ if selected_page == "📝 Data Entry":
           "💾 Save ", use_container_width=True
       )
 
-if submitted_daily:
+      if submitted_daily:
         # Hanya Weather & bacaan air yang wajib diisi
         required_vals = {
             "Weather": weather,
